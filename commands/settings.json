@@ -36,14 +36,34 @@
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
-    }
-    ,
+    },
     {
       "command": "!lurk",
       "response": "to Lurk in Chat",
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
+    },
+    {
+      "command": "!sout",
+      "response": "ShoutOut Streamer",
+      "globalCooldown": 0,
+      "userCooldown": 0,
+      "access": "Moderator"
+    },
+    {
+      "command": "!so",
+      "response": "ShoutOut Streamer",
+      "globalCooldown": 0,
+      "userCooldown": 0,
+      "access": "Moderator"
+    },
+    {
+      "command": "!papa",
+      "response": "Paparossi YouTube GRAIN ROT Channel",
+      "globalCooldown": 0,
+      "userCooldown": 0,
+      "access": "Moderator"
     }
   ]
 }
