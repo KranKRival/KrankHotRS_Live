@@ -1,5 +1,5 @@
 {
-"title": "Chat Commands & Live Status Page",
+"title": "Chat Commands & Live Status",
 "rowsPerPage": 25,
 "twitchChannel": "krankhotrs",
 "twitchUrl": "https://www.twitch.tv/krankhotrs",
@@ -49,6 +49,13 @@
 "access": "Everyone"
 },
 {
+"command": "!giveaway",
+"response": "Enter a GiveAway - Only when its Avalible",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
 "command": "!sout",
 "response": "ShoutOut Streamer",
 "globalCooldown": 0,
@@ -65,6 +72,48 @@
 {
 "command": "!papa",
 "response": "Paparossi YouTube GRAIN ROT Channel",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!brb",
+"response": "Change Scenes to Be Right Back Screen",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!back",
+"response": "Change Scenes to Live Screen",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!end",
+"response": "Change Scenes to Ending Screen",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!adbreak",
+"response": "Run Ad Break",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!recap",
+"response": "Run Chat Recap",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!giveawaylist",
+"response": "Show GiveAway Participants ",
 "globalCooldown": 0,
 "userCooldown": 0,
 "access": "Moderator"
