@@ -1,8 +1,8 @@
 {
 "title": "Chat commands",
 "rowsPerPage": 25,
-"twitchChannel": "krankhotrs",
-"twitchUrl": "https://www.twitch.tv/krankhotrs",
+"twitchChannel": "paparossi_official",
+"twitchUrl": "https://www.twitch.tv/paparossi_official",
 "twitchLive": false,
 "twitchTitle": "Watch live streams, gameplay, and chat on Twitch.",
 "commands": [
