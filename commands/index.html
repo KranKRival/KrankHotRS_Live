@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Commands</title>
+  <!-- Load Inter and JetBrains Mono fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              400: '#f87171',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#090d16] text-slate-100 font-sans antialiased min-h-screen selection:bg-red-500/25 selection:text-red-300 relative overflow-x-hidden">
+
+  <!-- Subtle Radial Ambient Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-[380px] bg-gradient-to-b from-red-600/10 via-slate-900/0 to-transparent -z-10"></div>
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+
+    <!-- Top Hero Card / Header -->
+    <header class="relative rounded-2xl bg-slate-900/80 border border-slate-800/90 backdrop-blur-md p-6 sm:p-8 mb-8 shadow-2xl shadow-black/40">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div class="flex items-center gap-3.5">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </span>
+          <h1 id="site-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Chat commands
+          </h1>
+        </div>
+
+        <!-- Total Commands Stat Card -->
+        <div class="flex items-center self-start sm:self-auto">
+          <div class="px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Commands</div>
+            <div id="stat-total" class="text-lg font-bold text-red-400 mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls Bar: Search & Access Level Filter -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <!-- Search Input -->
+      <div class="relative flex-1 sm:max-w-sm">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search commands..."
+          oninput="handleSearch(this.value)"
+          class="w-full h-10 pl-3.5 pr-9 bg-slate-900 border border-slate-800 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all"
+        />
+        <svg class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <!-- Access Level Filter -->
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <label for="access-filter" class="text-xs font-medium text-slate-400">Access:</label>
+        <select
+          id="access-filter"
+          onchange="handleAccessFilter(this.value)"
+          class="h-10 bg-slate-900 border border-slate-800 rounded-xl px-3.5 text-sm font-medium text-slate-200 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 cursor-pointer"
+        >
+          <option value="all">All Access Levels</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Sort Header Bar (Desktop) -->
+    <div class="hidden md:grid md:grid-cols-12 items-center px-5 py-3 mb-2 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      <div class="col-span-3">
+        <button type="button" onclick="toggleSort('command')" class="inline-flex items-center gap-1.5 hover:text-white transition-colors focus:outline-none">
+          <span>Command</span>
+          <span id="sort-icon-command" class="text-slate-600">↕</span>
+        </button>
+      </div>
+      <div class="col-span-5">Response</div>
+      <div class="col-span-2">
+        <button type="button" onclick="toggleSort('globalCooldown')" class="inline-flex items-center gap-1.5 hover:text-white transition-colors focus:outline-none">
+          <span>Cooldowns</span>
+          <span id="sort-icon-globalCooldown" class="text-slate-600">↕</span>
+        </button>
+      </div>
+      <div class="col-span-2 text-right">
+        <button type="button" onclick="toggleSort('accessLevel')" class="inline-flex items-center gap-1.5 hover:text-white transition-colors focus:outline-none">
+          <span>Access</span>
+          <span id="sort-icon-accessLevel" class="text-slate-600">↕</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Command Cards List -->
+    <div id="commands-list" class="space-y-2.5">
+      <!-- Cards rendered dynamically from settings.json -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-16 text-center rounded-2xl bg-slate-900/60 border border-slate-800 mt-2">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-800 text-slate-400 mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+      </div>
+      <p class="text-base font-semibold text-slate-200">No commands found</p>
+      <p class="text-sm text-slate-400 mt-1">There are currently no commands to display.</p>
+    </div>
+
+    <!-- Pagination Footer -->
+    <div class="mt-6 flex items-center justify-end gap-4 px-2 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Rows</span>
+        <select
+          id="rows-per-page"
+          onchange="changeRowsPerPage(this.value)"
+          class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-red-500 cursor-pointer"
+        >
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+
+      <span id="pagination-range" class="font-mono text-slate-300">0 - 0 of 0</span>
+
+      <div class="flex items-center gap-1">
+        <button
+          id="btn-first-page"
+          type="button"
+          onclick="goToPage(1)"
+          title="First page"
+          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          id="btn-prev-page"
+          type="button"
+          onclick="goToPage(currentPage - 1)"
+          title="Previous page"
+          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          id="btn-next-page"
+          type="button"
+          onclick="goToPage(currentPage + 1)"
+          title="Next page"
+          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        <button
+          id="btn-last-page"
+          type="button"
+          onclick="goToLastPage()"
+          title="Last page"
+          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-slate-900 border border-red-500/40 text-slate-100 text-xs font-medium px-4 py-3 rounded-xl shadow-2xl"
+  >
+    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // Application State (starts empty; populated strictly from ./settings.json)
+    let appSettings = {
+      title: 'Chat commands',
+      rowsPerPage: 25,
+      commands: []
+    };
+    let searchQuery = '';
+    let accessFilter = 'all';
+    let sortField = null;
+    let sortDirection = 'asc';
+    let expandedCardId = null;
+    let currentPage = 1;
+    let rowsPerPage = 25;
+    let toastTimer = null;
+
+    // Fetch external ./settings.json on startup
+    async function initApp() {
+      try {
+        const response = await fetch(`./settings.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (response.ok) {
+          const loaded = await response.json();
+          const loadedCommands = Array.isArray(loaded.commands)
+            ? loaded.commands
+            : [
+                ...(Array.isArray(loaded.customCommands) ? loaded.customCommands : []),
+                ...(Array.isArray(loaded.defaultCommands) ? loaded.defaultCommands : [])
+              ];
+
+          appSettings = {
+            title: loaded.title || loaded.siteTitle || 'Chat commands',
+            rowsPerPage: Number(loaded.rowsPerPage) || 25,
+            commands: loadedCommands
+          };
+        }
+      } catch (err) {
+        // Keep empty commands list when settings.json is missing or invalid
+      }
+
+      document.title = appSettings.title;
+      document.getElementById('site-title').textContent = appSettings.title;
+
+      rowsPerPage = appSettings.rowsPerPage;
+      const rowsSelect = document.getElementById('rows-per-page');
+      if ([10, 25, 50].includes(rowsPerPage)) {
+        rowsSelect.value = String(rowsPerPage);
+      }
+
+      populateAccessFilter();
+      renderCommands();
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getActiveList() {
+      return (appSettings.commands || []).filter((cmd) => cmd && cmd.enabled !== false);
+    }
+
+    function populateAccessFilter() {
+      const select = document.getElementById('access-filter');
+      const levels = [...new Set(getActiveList().map((c) => c.accessLevel).filter(Boolean))];
+      select.innerHTML =
+        '<option value="all">All Access Levels</option>' +
+        levels.map((lvl) => `<option value="${escapeHTML(lvl)}">${escapeHTML(lvl)}</option>`).join('');
+    }
+
+    function updateStats() {
+      const list = getActiveList();
+      document.getElementById('stat-total').textContent = list.length;
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      currentPage = 1;
+      renderCommands();
+    }
+
+    function handleAccessFilter(val) {
+      accessFilter = val;
+      currentPage = 1;
+      renderCommands();
+    }
+
+    function toggleSort(field) {
+      if (sortField === field) {
+        if (sortDirection === 'asc') {
+          sortDirection = 'desc';
+        } else {
+          sortField = null;
+          sortDirection = 'asc';
+        }
+      } else {
+        sortField = field;
+        sortDirection = 'asc';
+      }
+
+      ['command', 'globalCooldown', 'accessLevel'].forEach((f) => {
+        const el = document.getElementById(`sort-icon-${f}`);
+        if (!el) return;
+        if (sortField === f) {
+          el.textContent = sortDirection === 'asc' ? '↑' : '↓';
+          el.className = 'text-red-400';
+        } else {
+          el.textContent = '↕';
+          el.className = 'text-slate-600';
+        }
+      });
+
+      renderCommands();
+    }
+
+    function toggleExpandCard(id) {
+      expandedCardId = expandedCardId === id ? null : id;
+      renderCommands();
+    }
+
+    function copyCommandTrigger(cmdText) {
+      copyToClipboard(cmdText, `Copied ${cmdText} to clipboard`);
+    }
+
+    function getFilteredAndSorted() {
+      let items = [...getActiveList()];
+
+      if (accessFilter !== 'all') {
+        items = items.filter((item) => String(item.accessLevel || '') === accessFilter);
+      }
+
+      if (searchQuery) {
+        items = items.filter(
+          (item) =>
+            String(item.command || '').toLowerCase().includes(searchQuery) ||
+            String(item.response || '').toLowerCase().includes(searchQuery) ||
+            String(item.accessLevel || '').toLowerCase().includes(searchQuery)
+        );
+      }
+
+      if (sortField) {
+        items.sort((a, b) => {
+          let valA = a[sortField];
+          let valB = b[sortField];
+          if (typeof valA === 'string') {
+            valA = valA.toLowerCase();
+            valB = String(valB || '').toLowerCase();
+          }
+          if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
+          if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
+          return 0;
+        });
+      }
+
+      return items;
+    }
+
+    function changeRowsPerPage(val) {
+      rowsPerPage = parseInt(val, 10) || 25;
+      currentPage = 1;
+      renderCommands();
+    }
+
+    function goToPage(page) {
+      const total = getFilteredAndSorted().length;
+      const totalPages = Math.max(1, Math.ceil(total / rowsPerPage));
+      currentPage = Math.min(Math.max(1, page), totalPages);
+      renderCommands();
+    }
+
+    function goToLastPage() {
+      const total = getFilteredAndSorted().length;
+      const totalPages = Math.max(1, Math.ceil(total / rowsPerPage));
+      goToPage(totalPages);
+    }
+
+    function renderCommands() {
+      updateStats();
+
+      const container = document.getElementById('commands-list');
+      const emptyState = document.getElementById('empty-state');
+      const items = getFilteredAndSorted();
+      const totalItems = items.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / rowsPerPage));
+
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * rowsPerPage;
+      const endIdx = Math.min(startIdx + rowsPerPage, totalItems);
+      const visibleItems = items.slice(startIdx, endIdx);
+
+      document.getElementById('pagination-range').textContent =
+        totalItems === 0 ? '0 - 0 of 0' : `${startIdx + 1} - ${endIdx} of ${totalItems}`;
+
+      document.getElementById('btn-first-page').disabled = currentPage <= 1 || totalItems === 0;
+      document.getElementById('btn-prev-page').disabled = currentPage <= 1 || totalItems === 0;
+      document.getElementById('btn-next-page').disabled = currentPage >= totalPages || totalItems === 0;
+      document.getElementById('btn-last-page').disabled = currentPage >= totalPages || totalItems === 0;
+
+      if (visibleItems.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = visibleItems
+        .map((cmd, idx) => {
+          const id = cmd.id || `cmd-${startIdx + idx}`;
+          const isExpanded = expandedCardId === id;
+          const accessLabel = cmd.accessLevel || 'Everyone';
+
+          return `
+            <div class="rounded-xl bg-slate-900/90 border ${
+              isExpanded ? 'border-red-500/40 bg-slate-900' : 'border-slate-800/90 hover:border-slate-700'
+            } transition-all">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-4 px-5 py-4">
+                
+                <!-- Command Trigger Pill -->
+                <div class="col-span-3 flex items-center justify-between md:justify-start gap-2">
+                  <button
+                    type="button"
+                    onclick="copyCommandTrigger('${escapeHTML(cmd.command)}')"
+                    title="Click to copy ${escapeHTML(cmd.command)}"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-sm font-semibold bg-red-500/10 text-red-400 border border-red-500/25 hover:bg-red-500/20 transition-colors"
+                  >
+                    <span>${escapeHTML(cmd.command)}</span>
+                  </button>
+
+                  <!-- Mobile-only Access Badge -->
+                  <span class="md:hidden inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                    ${escapeHTML(accessLabel)}
+                  </span>
+                </div>
+
+                <!-- Response Preview -->
+                <div class="col-span-5 text-sm text-slate-300 truncate">
+                  ${escapeHTML(cmd.response)}
+                </div>
+
+                <!-- Cooldown Badges -->
+                <div class="col-span-2 flex items-center gap-2 text-xs font-mono">
+                  <span class="px-2 py-1 rounded-md bg-slate-950/80 border border-slate-800 text-slate-300" title="Global cooldown">
+                    G: ${Number(cmd.globalCooldown) || 0}s
+                  </span>
+                  <span class="px-2 py-1 rounded-md bg-slate-950/80 border border-slate-800 text-slate-300" title="User cooldown">
+                    U: ${Number(cmd.userCooldown) || 0}s
+                  </span>
+                </div>
+
+                <!-- Access Level & Expand Details Chevron -->
+                <div class="col-span-2 flex items-center justify-between md:justify-end gap-3">
+                  <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700/80">
+                    ${escapeHTML(accessLabel)}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="toggleExpandCard('${id}')"
+                    title="${isExpanded ? 'Hide full response' : 'View full response'}"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-transform duration-150 ${
+                      isExpanded ? 'rotate-180 text-red-400' : ''
+                    }"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Read-Only Expanded Response Drawer -->
+              ${
+                isExpanded
+                  ? `
+                <div class="px-5 pb-4 pt-1 border-t border-slate-800/80">
+                  <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Full Command Output</div>
+                      <p class="text-sm text-slate-200 leading-relaxed break-words">${escapeHTML(cmd.response)}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="copyCommandTrigger('${escapeHTML(cmd.command)}')"
+                      class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                      </svg>
+                      <span>Copy ${escapeHTML(cmd.command)}</span>
+                    </button>
+                  </div>
+                </div>
+              `
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Clipboard & Toast Helpers
+    function copyToClipboard(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        console.warn('Copy fallback:', e);
+      }
+      document.body.removeChild(textarea);
+      showToast(message);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Boot application
+    initApp();
+  </script>
+</body>
+</html>
