@@ -22,7 +22,7 @@
 },
 {
 "command": "!love",
-"response": "Shows Love to person in chat",
+"response": "Shows Love to Person in chat",
 "globalCooldown": 5,
 "userCooldown": 15,
 "access": "Everyone"
@@ -50,7 +50,7 @@
 },
 {
 "command": "!giveaway",
-"response": "Enter a GiveAway - Only when its Avalible",
+"response": "Enter a GiveAway - Only when its Available",
 "globalCooldown": 5,
 "userCooldown": 15,
 "access": "Everyone"
