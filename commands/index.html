@@ -3,284 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chat Commands</title>
-  <!-- Load Inter and JetBrains Mono fonts -->
+  <title>Chat commands</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            crimson: {
-              400: '#f87171',
-              500: '#ef4444',
-              600: '#dc2626',
-              700: '#b91c1c',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090b10;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1017;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2533;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2f3a4f;
+    }
+  </style>
 </head>
-<body class="bg-[#090d16] text-slate-100 font-sans antialiased min-h-screen selection:bg-red-500/25 selection:text-red-300 relative overflow-x-hidden">
+<body class="antialiased selection:bg-rose-600/30 selection:text-rose-200">
 
-  <!-- Subtle Radial Ambient Glow -->
-  <div class="pointer-events-none fixed inset-x-0 top-0 h-[380px] bg-gradient-to-b from-red-600/10 via-slate-900/0 to-transparent -z-10"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-  <!-- Main Container -->
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
-
-    <!-- Top Hero Card / Header -->
-    <header class="relative rounded-2xl bg-slate-900/80 border border-slate-800/90 backdrop-blur-md p-6 sm:p-8 mb-8 shadow-2xl shadow-black/40">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-          <!-- 240x240 Auto-Shrinking Logo Box (hides automatically if ./logo.png is missing) -->
-          <div
-            id="logo-box"
-            class="w-[240px] h-[240px] max-w-full rounded-2xl bg-slate-950/80 border border-slate-800/90 p-3 flex items-center justify-center overflow-hidden shrink-0 shadow-inner"
-          >
-            <img
-              src="./logo.png"
-              alt="Logo"
-              style="max-width: 240px; max-height: 240px; width: 100%; height: 100%; object-fit: contain;"
-              onerror="document.getElementById('logo-box').classList.add('hidden')"
-            />
-          </div>
-
-          <div class="flex items-center gap-3.5">
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </span>
-            <h1 id="site-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Chat commands
-            </h1>
-          </div>
+    <!-- Header Section with 240x240 Auto-Shrinking Logo Box -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+        <!-- 240x240 Auto-Shrink Logo Container -->
+        <div id="logoBox" class="w-[240px] h-[240px] shrink-0 rounded-2xl bg-[#0e121b] border border-slate-800/90 flex items-center justify-center p-3 overflow-hidden shadow-lg shadow-black/40">
+          <img
+            id="siteLogo"
+            src="./logo.png"
+            alt="Logo"
+            class="max-w-full max-h-full w-auto h-auto object-contain"
+            onerror="document.getElementById('logoBox').style.display='none'"
+          />
         </div>
 
-        <!-- Total Commands Stat Card -->
-        <div class="flex items-center self-start sm:self-auto">
-          <div class="px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Commands</div>
-            <div id="stat-total" class="text-lg font-bold text-red-400 mt-0.5">0</div>
+        <div>
+          <h1 id="pageTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Chat commands
+          </h1>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+              <span>Total: <strong id="totalCount" class="text-white font-semibold">0</strong></span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
+              <span>Showing: <strong id="showingCount" class="text-white font-semibold">0</strong></span>
+            </span>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- Controls Bar: Search & Access Level Filter -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+    <!-- Search & Access Filter Toolbar -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5">
       <!-- Search Input -->
-      <div class="relative flex-1 sm:max-w-sm">
-        <input
-          id="search-input"
-          type="text"
-          placeholder="Search commands..."
-          oninput="handleSearch(this.value)"
-          class="w-full h-10 pl-3.5 pr-9 bg-slate-900 border border-slate-800 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all"
-        />
-        <svg class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"></circle>
-          <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+          <path d="m21 21-4.3-4.3"></path>
         </svg>
-      </div>
-
-      <!-- Access Level Filter -->
-      <div class="flex items-center gap-2 self-start sm:self-auto">
-        <label for="access-filter" class="text-xs font-medium text-slate-400">Access:</label>
-        <select
-          id="access-filter"
-          onchange="handleAccessFilter(this.value)"
-          class="h-10 bg-slate-900 border border-slate-800 rounded-xl px-3.5 text-sm font-medium text-slate-200 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 cursor-pointer"
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search commands or responses..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#0e121b] border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-rose-500/70 focus:ring-2 focus:ring-rose-500/15 transition"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          title="Clear search"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 p-1"
         >
-          <option value="Everyone" selected>Everyone</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Sort Header Bar (Desktop) -->
-    <div class="hidden md:grid md:grid-cols-12 items-center px-5 py-3 mb-2 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs font-semibold uppercase tracking-wider text-slate-400">
-      <div class="col-span-3">
-        <button type="button" onclick="toggleSort('command')" class="inline-flex items-center gap-1.5 hover:text-white transition-colors focus:outline-none">
-          <span>Command</span>
-          <span id="sort-icon-command" class="text-slate-600">↕</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
         </button>
       </div>
-      <div class="col-span-5">Response</div>
-      <div class="col-span-2">
-        <button type="button" onclick="toggleSort('globalCooldown')" class="inline-flex items-center gap-1.5 hover:text-white transition-colors focus:outline-none">
-          <span>Cooldowns</span>
-          <span id="sort-icon-globalCooldown" class="text-slate-600">↕</span>
-        </button>
-      </div>
-      <div class="col-span-2 text-right">
-        <button type="button" onclick="toggleSort('accessLevel')" class="inline-flex items-center gap-1.5 hover:text-white transition-colors focus:outline-none">
-          <span>Access</span>
-          <span id="sort-icon-accessLevel" class="text-slate-600">↕</span>
-        </button>
+
+      <!-- Access Filter Dropdown (Defaults to Everyone) -->
+      <div class="flex items-center gap-2.5 self-end sm:self-auto">
+        <label for="accessFilter" class="text-xs font-medium text-slate-400">Access:</label>
+        <div class="relative">
+          <select
+            id="accessFilter"
+            aria-label="Filter by access level"
+            class="appearance-none bg-[#0e121b] border border-slate-800 hover:border-slate-700 text-slate-200 text-xs font-semibold rounded-full pl-4 pr-9 py-2.5 focus:outline-none focus:border-rose-500/70 cursor-pointer transition"
+          >
+            <option value="Everyone" selected>Everyone</option>
+            <option value="ALL">All Access Levels</option>
+            <option value="Subscriber">Subscriber</option>
+            <option value="VIP">VIP</option>
+            <option value="Moderator">Moderator</option>
+            <option value="Broadcaster">Broadcaster</option>
+          </select>
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </div>
       </div>
     </div>
 
-    <!-- Command Cards List -->
-    <div id="commands-list" class="space-y-2.5">
-      <!-- Cards rendered dynamically from settings.json -->
-    </div>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden py-16 text-center rounded-2xl bg-slate-900/60 border border-slate-800 mt-2">
-      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-800 text-slate-400 mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-        </svg>
+    <!-- Table Header (Desktop) -->
+    <div class="hidden md:grid md:grid-cols-12 gap-4 px-5 py-3 rounded-t-xl bg-[#0e121b] border border-slate-800/90 text-[11px] font-semibold uppercase tracking-wider text-slate-400 select-none">
+      <div class="col-span-3 flex items-center gap-1.5 cursor-pointer hover:text-slate-200 transition" data-sort="command">
+        <span>Command</span>
+        <span id="sort-icon-command" class="text-rose-400">↑</span>
       </div>
-      <p class="text-base font-semibold text-slate-200">No commands found</p>
-      <p class="text-sm text-slate-400 mt-1">There are currently no commands to display.</p>
+      <div class="col-span-5 flex items-center gap-1.5">
+        <span>Response</span>
+      </div>
+      <div class="col-span-2 flex items-center gap-1.5 cursor-pointer hover:text-slate-200 transition" data-sort="globalCooldown">
+        <span>Cooldowns</span>
+        <span id="sort-icon-globalCooldown" class="text-slate-600">↕</span>
+      </div>
+      <div class="col-span-2 flex items-center justify-end gap-1.5 cursor-pointer hover:text-slate-200 transition" data-sort="access">
+        <span>Access</span>
+        <span id="sort-icon-access" class="text-slate-600">↕</span>
+      </div>
     </div>
 
-    <!-- Pagination Footer -->
-    <div class="mt-6 flex items-center justify-end gap-4 px-2 text-xs text-slate-400">
+    <!-- Command Rows Container -->
+    <div id="commandsContainer" class="divide-y divide-slate-800/70 border-x border-b md:border-t-0 border-t border-slate-800/90 rounded-xl md:rounded-t-none bg-[#0c0f17] overflow-hidden">
+      <!-- Populated dynamically from settings.json -->
+    </div>
+
+    <!-- Pagination Bar -->
+    <div id="paginationBar" class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="flex items-center gap-2">
-        <span>Rows</span>
+        <span>Rows per page:</span>
         <select
-          id="rows-per-page"
-          onchange="changeRowsPerPage(this.value)"
-          class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-red-500 cursor-pointer"
+          id="rowsPerPageSelect"
+          class="bg-[#0e121b] border border-slate-800 text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-rose-500/70 cursor-pointer"
         >
           <option value="10">10</option>
           <option value="25" selected>25</option>
           <option value="50">50</option>
+          <option value="100">100</option>
         </select>
       </div>
 
-      <span id="pagination-range" class="font-mono text-slate-300">0 - 0 of 0</span>
-
-      <div class="flex items-center gap-1">
-        <button
-          id="btn-first-page"
-          type="button"
-          onclick="goToPage(1)"
-          title="First page"
-          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-          </svg>
-        </button>
-        <button
-          id="btn-prev-page"
-          type="button"
-          onclick="goToPage(currentPage - 1)"
-          title="Previous page"
-          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        <button
-          id="btn-next-page"
-          type="button"
-          onclick="goToPage(currentPage + 1)"
-          title="Next page"
-          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-        <button
-          id="btn-last-page"
-          type="button"
-          onclick="goToLastPage()"
-          title="Last page"
-          class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-          </svg>
-        </button>
+      <div class="flex items-center gap-4">
+        <span id="pageRangeText">0 - 0 of 0</span>
+        <div class="flex items-center gap-1">
+          <button id="firstPageBtn" type="button" title="First page" class="p-1.5 rounded-lg bg-[#0e121b] border border-slate-800 hover:border-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+          </button>
+          <button id="prevPageBtn" type="button" title="Previous page" class="p-1.5 rounded-lg bg-[#0e121b] border border-slate-800 hover:border-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button id="nextPageBtn" type="button" title="Next page" class="p-1.5 rounded-lg bg-[#0e121b] border border-slate-800 hover:border-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button id="lastPageBtn" type="button" title="Last page" class="p-1.5 rounded-lg bg-[#0e121b] border border-slate-800 hover:border-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg>
+          </button>
+        </div>
       </div>
+    </div>
+
+  </div>
+
+  <!-- Copy Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-rose-500/40 text-xs font-medium text-white shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+      <span id="toastText">Copied to clipboard</span>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div
-    id="toast"
-    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-slate-900 border border-red-500/40 text-slate-100 text-xs font-medium px-4 py-3 rounded-xl shadow-2xl"
-  >
-    <span class="w-2 h-2 rounded-full bg-red-500"></span>
-    <span id="toast-message">Copied to clipboard</span>
-  </div>
-
   <script>
-    // Application State (starts empty; populated strictly from ./settings.json)
-    let appSettings = {
+    const state = {
       title: 'Chat commands',
-      rowsPerPage: 25,
-      commands: []
+      commands: [],
+      search: '',
+      accessFilter: 'Everyone',
+      sortField: 'command',
+      sortAsc: true,
+      page: 1,
+      rowsPerPage: 25
     };
-    let searchQuery = '';
-    let accessFilter = 'Everyone';
-    let sortField = null;
-    let sortDirection = 'asc';
-    let expandedCardId = null;
-    let currentPage = 1;
-    let rowsPerPage = 25;
+
     let toastTimer = null;
 
-    // Fetch external ./settings.json on startup
-    async function initApp() {
-      try {
-        const response = await fetch(`./settings.json?v=${Date.now()}`, { cache: 'no-store' });
-        if (response.ok) {
-          const loaded = await response.json();
-          const rawCommands = Array.isArray(loaded.commands)
-            ? loaded.commands
-            : [
-                ...(Array.isArray(loaded.customCommands) ? loaded.customCommands : []),
-                ...(Array.isArray(loaded.defaultCommands) ? loaded.defaultCommands : [])
-              ];
-
-          const loadedCommands = rawCommands.map((cmd) => ({
-            ...cmd,
-            accessLevel: cmd.accessLevel || cmd.access || 'Everyone'
-          }));
-
-          appSettings = {
-            title: loaded.title || loaded.siteTitle || 'Chat commands',
-            rowsPerPage: Number(loaded.rowsPerPage) || 25,
-            commands: loadedCommands
-          };
-        }
-      } catch (err) {
-        // Keep empty commands list when settings.json is missing or invalid
-      }
-
-      document.title = appSettings.title;
-      document.getElementById('site-title').textContent = appSettings.title;
-
-      rowsPerPage = appSettings.rowsPerPage;
-      const rowsSelect = document.getElementById('rows-per-page');
-      if ([10, 25, 50].includes(rowsPerPage)) {
-        rowsSelect.value = String(rowsPerPage);
-      }
-
-      populateAccessFilter();
-      renderCommands();
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1800);
     }
 
-    function escapeHTML(str) {
+    function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -289,283 +226,290 @@
         .replace(/'/g, '&#039;');
     }
 
-    function getActiveList() {
-      return (appSettings.commands || []).filter((cmd) => cmd && cmd.enabled !== false);
+    function getAccessBadgeStyle(access) {
+      const normalized = String(access || 'Everyone').toLowerCase();
+      if (normalized === 'broadcaster') return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      if (normalized === 'moderator' || normalized === 'mod') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      if (normalized === 'vip') return 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30';
+      if (normalized === 'subscriber' || normalized === 'sub') return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return 'bg-slate-800/90 text-slate-300 border-slate-700/80';
     }
 
-    function populateAccessFilter() {
-      const select = document.getElementById('access-filter');
-      const levels = [...new Set(getActiveList().map((c) => c.accessLevel).filter(Boolean))];
-      select.innerHTML =
-        '<option value="all">All Access Levels</option>' +
-        levels.map((lvl) => `<option value="${escapeHTML(lvl)}">${escapeHTML(lvl)}</option>`).join('');
+    function syncAccessDropdownOptions() {
+      const select = document.getElementById('accessFilter');
+      const presetLevels = ['Everyone', 'Subscriber', 'VIP', 'Moderator', 'Broadcaster'];
+      const dynamicLevels = state.commands
+        .map(c => c.access)
+        .filter(Boolean);
+
+      const uniqueLevels = Array.from(new Set([...presetLevels, ...dynamicLevels]));
+
+      select.innerHTML = '';
+
+      // Put Everyone first as the default
+      const everyoneOpt = document.createElement('option');
+      everyoneOpt.value = 'Everyone';
+      everyoneOpt.textContent = 'Everyone';
+      select.appendChild(everyoneOpt);
+
+      const allOpt = document.createElement('option');
+      allOpt.value = 'ALL';
+      allOpt.textContent = 'All Access Levels';
+      select.appendChild(allOpt);
+
+      uniqueLevels
+        .filter(lvl => lvl !== 'Everyone' && lvl !== 'ALL')
+        .forEach(lvl => {
+          const opt = document.createElement('option');
+          opt.value = lvl;
+          opt.textContent = lvl;
+          select.appendChild(opt);
+        });
+
+      select.value = state.accessFilter;
     }
 
-    function updateStats() {
-      const list = getActiveList();
-      document.getElementById('stat-total').textContent = list.length;
-    }
+    async function loadConfig() {
+      try {
+        const res = await fetch(`./settings.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
 
-    function handleSearch(val) {
-      searchQuery = val.trim().toLowerCase();
-      currentPage = 1;
-      renderCommands();
-    }
-
-    function handleAccessFilter(val) {
-      accessFilter = val;
-      currentPage = 1;
-      renderCommands();
-    }
-
-    function toggleSort(field) {
-      if (sortField === field) {
-        if (sortDirection === 'asc') {
-          sortDirection = 'desc';
-        } else {
-          sortField = null;
-          sortDirection = 'asc';
+        if (data.title) {
+          state.title = data.title;
+          document.title = data.title;
+          document.getElementById('pageTitle').textContent = data.title;
         }
-      } else {
-        sortField = field;
-        sortDirection = 'asc';
+
+        if (typeof data.rowsPerPage === 'number' && data.rowsPerPage > 0) {
+          state.rowsPerPage = data.rowsPerPage;
+          const rppSelect = document.getElementById('rowsPerPageSelect');
+          if ([10, 25, 50, 100].includes(data.rowsPerPage)) {
+            rppSelect.value = String(data.rowsPerPage);
+          }
+        }
+
+        if (data.defaultAccess && typeof data.defaultAccess === 'string') {
+          state.accessFilter = data.defaultAccess;
+        }
+
+        const rawCommands = Array.isArray(data.commands) ? data.commands : [];
+        state.commands = rawCommands
+          .filter(cmd => cmd && cmd.command && cmd.enabled !== false)
+          .map(cmd => ({
+            command: String(cmd.command).trim(),
+            response: String(cmd.response ?? ''),
+            globalCooldown: Number(cmd.globalCooldown ?? 0),
+            userCooldown: Number(cmd.userCooldown ?? 0),
+            access: String(cmd.access || cmd.accessLevel || 'Everyone').trim()
+          }));
+      } catch (err) {
+        console.warn('Could not load settings.json:', err);
+        state.commands = [];
       }
 
-      ['command', 'globalCooldown', 'accessLevel'].forEach((f) => {
-        const el = document.getElementById(`sort-icon-${f}`);
+      syncAccessDropdownOptions();
+      render();
+    }
+
+    function getFilteredAndSortedCommands() {
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = state.commands.filter(item => {
+        const matchesAccess =
+          state.accessFilter === 'ALL' ||
+          item.access.toLowerCase() === state.accessFilter.toLowerCase();
+
+        if (!matchesAccess) return false;
+        if (!q) return true;
+
+        return (
+          item.command.toLowerCase().includes(q) ||
+          item.response.toLowerCase().includes(q) ||
+          item.access.toLowerCase().includes(q)
+        );
+      });
+
+      filtered.sort((a, b) => {
+        const field = state.sortField;
+        let cmp = 0;
+        if (field === 'globalCooldown' || field === 'userCooldown') {
+          cmp = (a[field] || 0) - (b[field] || 0);
+        } else {
+          cmp = String(a[field] || '').localeCompare(String(b[field] || ''), undefined, { sensitivity: 'base' });
+        }
+        return state.sortAsc ? cmp : -cmp;
+      });
+
+      return filtered;
+    }
+
+    function updateSortIcons() {
+      ['command', 'globalCooldown', 'access'].forEach(field => {
+        const el = document.getElementById(`sort-icon-${field}`);
         if (!el) return;
-        if (sortField === f) {
-          el.textContent = sortDirection === 'asc' ? '↑' : '↓';
-          el.className = 'text-red-400';
+        if (state.sortField === field) {
+          el.textContent = state.sortAsc ? '↑' : '↓';
+          el.className = 'text-rose-400';
         } else {
           el.textContent = '↕';
           el.className = 'text-slate-600';
         }
       });
-
-      renderCommands();
     }
 
-    function toggleExpandCard(id) {
-      expandedCardId = expandedCardId === id ? null : id;
-      renderCommands();
-    }
+    function render() {
+      const container = document.getElementById('commandsContainer');
+      const allFiltered = getFilteredAndSortedCommands();
+      const totalItems = allFiltered.length;
 
-    function copyCommandTrigger(cmdText) {
-      copyToClipboard(cmdText, `Copied ${cmdText} to clipboard`);
-    }
+      document.getElementById('totalCount').textContent = state.commands.length;
+      document.getElementById('showingCount').textContent = totalItems;
 
-    function getFilteredAndSorted() {
-      let items = [...getActiveList()];
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.rowsPerPage));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
 
-      if (accessFilter !== 'all') {
-        items = items.filter((item) => String(item.accessLevel || '') === accessFilter);
-      }
+      const startIdx = (state.page - 1) * state.rowsPerPage;
+      const pageItems = allFiltered.slice(startIdx, startIdx + state.rowsPerPage);
 
-      if (searchQuery) {
-        items = items.filter(
-          (item) =>
-            String(item.command || '').toLowerCase().includes(searchQuery) ||
-            String(item.response || '').toLowerCase().includes(searchQuery) ||
-            String(item.accessLevel || '').toLowerCase().includes(searchQuery)
-        );
-      }
+      updateSortIcons();
 
-      if (sortField) {
-        items.sort((a, b) => {
-          let valA = a[sortField];
-          let valB = b[sortField];
-          if (typeof valA === 'string') {
-            valA = valA.toLowerCase();
-            valB = String(valB || '').toLowerCase();
-          }
-          if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
-          if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
-          return 0;
-        });
-      }
-
-      return items;
-    }
-
-    function changeRowsPerPage(val) {
-      rowsPerPage = parseInt(val, 10) || 25;
-      currentPage = 1;
-      renderCommands();
-    }
-
-    function goToPage(page) {
-      const total = getFilteredAndSorted().length;
-      const totalPages = Math.max(1, Math.ceil(total / rowsPerPage));
-      currentPage = Math.min(Math.max(1, page), totalPages);
-      renderCommands();
-    }
-
-    function goToLastPage() {
-      const total = getFilteredAndSorted().length;
-      const totalPages = Math.max(1, Math.ceil(total / rowsPerPage));
-      goToPage(totalPages);
-    }
-
-    function renderCommands() {
-      updateStats();
-
-      const container = document.getElementById('commands-list');
-      const emptyState = document.getElementById('empty-state');
-      const items = getFilteredAndSorted();
-      const totalItems = items.length;
-      const totalPages = Math.max(1, Math.ceil(totalItems / rowsPerPage));
-
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      const startIdx = (currentPage - 1) * rowsPerPage;
-      const endIdx = Math.min(startIdx + rowsPerPage, totalItems);
-      const visibleItems = items.slice(startIdx, endIdx);
-
-      document.getElementById('pagination-range').textContent =
-        totalItems === 0 ? '0 - 0 of 0' : `${startIdx + 1} - ${endIdx} of ${totalItems}`;
-
-      document.getElementById('btn-first-page').disabled = currentPage <= 1 || totalItems === 0;
-      document.getElementById('btn-prev-page').disabled = currentPage <= 1 || totalItems === 0;
-      document.getElementById('btn-next-page').disabled = currentPage >= totalPages || totalItems === 0;
-      document.getElementById('btn-last-page').disabled = currentPage >= totalPages || totalItems === 0;
-
-      if (visibleItems.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      container.innerHTML = visibleItems
-        .map((cmd, idx) => {
-          const id = cmd.id || `cmd-${startIdx + idx}`;
-          const isExpanded = expandedCardId === id;
-          const accessLabel = cmd.accessLevel || 'Everyone';
-
-          return `
-            <div class="rounded-xl bg-slate-900/90 border ${
-              isExpanded ? 'border-red-500/40 bg-slate-900' : 'border-slate-800/90 hover:border-slate-700'
-            } transition-all">
-              <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-4 px-5 py-4">
-                
-                <!-- Command Trigger Pill -->
-                <div class="col-span-3 flex items-center justify-between md:justify-start gap-2">
-                  <button
-                    type="button"
-                    onclick="copyCommandTrigger('${escapeHTML(cmd.command)}')"
-                    title="Click to copy ${escapeHTML(cmd.command)}"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-sm font-semibold bg-red-500/10 text-red-400 border border-red-500/25 hover:bg-red-500/20 transition-colors"
-                  >
-                    <span>${escapeHTML(cmd.command)}</span>
-                  </button>
-
-                  <!-- Mobile-only Access Badge -->
-                  <span class="md:hidden inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-                    ${escapeHTML(accessLabel)}
-                  </span>
-                </div>
-
-                <!-- Response Preview -->
-                <div class="col-span-5 text-sm text-slate-300 truncate">
-                  ${escapeHTML(cmd.response)}
-                </div>
-
-                <!-- Cooldown Badges -->
-                <div class="col-span-2 flex items-center gap-2 text-xs font-mono">
-                  <span class="px-2 py-1 rounded-md bg-slate-950/80 border border-slate-800 text-slate-300" title="Global cooldown">
-                    G: ${Number(cmd.globalCooldown) || 0}s
-                  </span>
-                  <span class="px-2 py-1 rounded-md bg-slate-950/80 border border-slate-800 text-slate-300" title="User cooldown">
-                    U: ${Number(cmd.userCooldown) || 0}s
-                  </span>
-                </div>
-
-                <!-- Access Level & Expand Details Chevron -->
-                <div class="col-span-2 flex items-center justify-between md:justify-end gap-3">
-                  <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700/80">
-                    ${escapeHTML(accessLabel)}
-                  </span>
-                  <button
-                    type="button"
-                    onclick="toggleExpandCard('${id}')"
-                    title="${isExpanded ? 'Hide full response' : 'View full response'}"
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-transform duration-150 ${
-                      isExpanded ? 'rotate-180 text-red-400' : ''
-                    }"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Read-Only Expanded Response Drawer -->
-              ${
-                isExpanded
-                  ? `
-                <div class="px-5 pb-4 pt-1 border-t border-slate-800/80">
-                  <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Full Command Output</div>
-                      <p class="text-sm text-slate-200 leading-relaxed break-words">${escapeHTML(cmd.response)}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onclick="copyCommandTrigger('${escapeHTML(cmd.command)}')"
-                      class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors"
-                    >
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-                      </svg>
-                      <span>Copy ${escapeHTML(cmd.command)}</span>
-                    </button>
-                  </div>
-                </div>
-              `
-                  : ''
-              }
+      if (pageItems.length === 0) {
+        container.innerHTML = `
+          <div class="py-14 px-6 text-center">
+            <p class="text-sm font-medium text-slate-300">No commands found</p>
+            <p class="text-xs text-slate-500 mt-1">Adjust your search or access filter, or add commands to <code class="text-slate-400">settings.json</code>.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = pageItems.map(item => `
+          <div class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 py-4 hover:bg-slate-900/60 transition items-start md:items-center">
+            <!-- Command -->
+            <div class="md:col-span-3 flex items-center justify-between md:justify-start gap-2">
+              <button
+                type="button"
+                onclick="copyCommand('${escapeHtml(item.command)}')"
+                title="Click to copy ${escapeHtml(item.command)}"
+                class="font-mono-code text-xs sm:text-[13px] font-semibold px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-300 border border-rose-500/25 hover:bg-rose-500/20 hover:border-rose-500/40 transition cursor-pointer text-left"
+              >
+                ${escapeHtml(item.command)}
+              </button>
+              <span class="md:hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${getAccessBadgeStyle(item.access)}">
+                ${escapeHtml(item.access)}
+              </span>
             </div>
-          `;
-        })
-        .join('');
-    }
 
-    // Clipboard & Toast Helpers
-    function copyToClipboard(text, message) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {
-        console.warn('Copy fallback:', e);
+            <!-- Response -->
+            <div class="md:col-span-5 text-sm text-slate-300 break-words leading-relaxed">
+              ${escapeHtml(item.response)}
+            </div>
+
+            <!-- Cooldowns -->
+            <div class="md:col-span-2 flex items-center gap-1.5 text-[11px] font-mono-code">
+              <span title="Global cooldown" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
+                G: <strong class="text-white">${item.globalCooldown}s</strong>
+              </span>
+              <span title="User cooldown" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
+                U: <strong class="text-white">${item.userCooldown}s</strong>
+              </span>
+            </div>
+
+            <!-- Access (Desktop) -->
+            <div class="hidden md:flex md:col-span-2 justify-end">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${getAccessBadgeStyle(item.access)}">
+                ${escapeHtml(item.access)}
+              </span>
+            </div>
+          </div>
+        `).join('');
       }
-      document.body.removeChild(textarea);
-      showToast(message);
+
+      // Pagination info
+      const rangeStart = totalItems === 0 ? 0 : startIdx + 1;
+      const rangeEnd = Math.min(startIdx + state.rowsPerPage, totalItems);
+      document.getElementById('pageRangeText').textContent = `${rangeStart} - ${rangeEnd} of ${totalItems}`;
+
+      document.getElementById('firstPageBtn').disabled = state.page <= 1;
+      document.getElementById('prevPageBtn').disabled = state.page <= 1;
+      document.getElementById('nextPageBtn').disabled = state.page >= totalPages;
+      document.getElementById('lastPageBtn').disabled = state.page >= totalPages;
     }
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = message;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3200);
+    function copyCommand(cmd) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(() => showToast(`Copied ${cmd}`));
+      } else {
+        showToast(cmd);
+      }
     }
 
-    // Boot application
-    initApp();
+    // Event Listeners
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      state.page = 1;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+      render();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      state.search = '';
+      state.page = 1;
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      input.focus();
+      render();
+    });
+
+    document.getElementById('accessFilter').addEventListener('change', e => {
+      state.accessFilter = e.target.value;
+      state.page = 1;
+      render();
+    });
+
+    document.getElementById('rowsPerPageSelect').addEventListener('change', e => {
+      state.rowsPerPage = Number(e.target.value) || 25;
+      state.page = 1;
+      render();
+    });
+
+    document.querySelectorAll('[data-sort]').forEach(header => {
+      header.addEventListener('click', () => {
+        const field = header.getAttribute('data-sort');
+        if (state.sortField === field) {
+          state.sortAsc = !state.sortAsc;
+        } else {
+          state.sortField = field;
+          state.sortAsc = true;
+        }
+        render();
+      });
+    });
+
+    document.getElementById('firstPageBtn').addEventListener('click', () => {
+      state.page = 1;
+      render();
+    });
+
+    document.getElementById('prevPageBtn').addEventListener('click', () => {
+      state.page = Math.max(1, state.page - 1);
+      render();
+    });
+
+    document.getElementById('nextPageBtn').addEventListener('click', () => {
+      state.page += 1;
+      render();
+    });
+
+    document.getElementById('lastPageBtn').addEventListener('click', () => {
+      const total = getFilteredAndSortedCommands().length;
+      state.page = Math.max(1, Math.ceil(total / state.rowsPerPage));
+      render();
+    });
+
+    // Initialize
+    loadConfig();
   </script>
 </body>
 </html>
