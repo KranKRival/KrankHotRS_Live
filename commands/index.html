@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chat commands</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://player.twitch.tv/js/embed/v1.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -21,7 +22,6 @@
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -42,18 +42,25 @@
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-    <!-- Header Section with 240x240 Auto-Shrinking Logo Box -->
-    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800/80">
+    <!-- Header Section -->
+    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800/80">
+      <!-- Left: 240x240 Auto-Shrinking Logo Box + Title -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <!-- 240x240 Auto-Shrink Logo Container -->
-        <div id="logoBox" class="w-[240px] h-[240px] shrink-0 rounded-2xl bg-[#0e121b] border border-slate-800/90 flex items-center justify-center p-3 overflow-hidden shadow-lg shadow-black/40">
+        <div id="logoBox" class="w-[240px] h-[240px] shrink-0 rounded-2xl bg-[#0e121b] border border-slate-800/90 flex items-center justify-center p-3 overflow-hidden shadow-lg shadow-black/40 relative">
           <img
             id="siteLogo"
             src="./logo.png"
-            alt="Logo"
+            alt="Channel Logo"
             class="max-w-full max-h-full w-auto h-auto object-contain"
-            onerror="document.getElementById('logoBox').style.display='none'"
           />
+          <div id="logoPlaceholder" class="hidden flex-col items-center justify-center text-center text-slate-600 select-none">
+            <svg class="w-8 h-8 mb-1.5 opacity-60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="m21 15-5-5L5 21"></path>
+            </svg>
+            <span class="text-[11px] font-mono-code">logo.png (240×240)</span>
+          </div>
         </div>
 
         <div>
@@ -71,11 +78,52 @@
           </div>
         </div>
       </div>
+
+      <!-- Right: Twitch Channel Card -->
+      <div id="twitchCard" class="w-full lg:w-auto lg:min-w-[320px] rounded-2xl bg-gradient-to-br from-[#121624] via-[#0e121b] to-[#16101f] border border-slate-800/90 p-5 shadow-xl shadow-black/40">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#9146FF]/15 border border-[#9146FF]/30 flex items-center justify-center text-[#a970ff]">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Twitch Channel</div>
+              <div id="twitchChannelName" class="text-sm font-bold text-white font-mono-code">@krankhotrs</div>
+            </div>
+          </div>
+
+          <!-- Status Pill -->
+          <span id="twitchStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700/80">
+            <span id="twitchStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="twitchStatusText">OFFLINE</span>
+          </span>
+        </div>
+
+        <p id="twitchStreamTitle" class="text-xs text-slate-400 mb-4 line-clamp-2">
+          Watch live streams, gameplay, and chat on Twitch.
+        </p>
+
+        <a
+          id="twitchChannelBtn"
+          href="https://www.twitch.tv/krankhotrs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#9146FF] hover:bg-[#772ce8] active:scale-[0.99] text-white text-xs font-semibold tracking-wide shadow-lg shadow-[#9146FF]/20 transition"
+        >
+          <span>Open Channel</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
     </header>
 
     <!-- Search & Access Filter Toolbar -->
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5">
-      <!-- Search Input -->
       <div class="relative flex-1 max-w-md">
         <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"></circle>
@@ -142,9 +190,7 @@
     </div>
 
     <!-- Command Rows Container -->
-    <div id="commandsContainer" class="divide-y divide-slate-800/70 border-x border-b md:border-t-0 border-t border-slate-800/90 rounded-xl md:rounded-t-none bg-[#0c0f17] overflow-hidden">
-      <!-- Populated dynamically from settings.json -->
-    </div>
+    <div id="commandsContainer" class="divide-y divide-slate-800/70 border-x border-b md:border-t-0 border-t border-slate-800/90 rounded-xl md:rounded-t-none bg-[#0c0f17] overflow-hidden"></div>
 
     <!-- Pagination Bar -->
     <div id="paginationBar" class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
@@ -199,10 +245,71 @@
       sortField: 'command',
       sortAsc: true,
       page: 1,
-      rowsPerPage: 25
+      rowsPerPage: 25,
+      twitchChannel: 'krankhotrs',
+      twitchUrl: 'https://www.twitch.tv/krankhotrs',
+      twitchLive: false,
+      twitchTitle: ''
+    };
+
+    // Sandbox preview fallback used only when ./settings.json is unreachable in isolated preview
+    const PREVIEW_FALLBACK_CONFIG = {
+      title: 'Chat commands',
+      rowsPerPage: 25,
+      twitchChannel: 'krankhotrs',
+      twitchUrl: 'https://www.twitch.tv/krankhotrs',
+      twitchLive: false,
+      twitchTitle: 'Watch live streams, gameplay, and chat on Twitch.',
+      commands: [
+        { command: '!youtube', response: 'My Direct YouTube Link', globalCooldown: 5, userCooldown: 15, access: 'Everyone' },
+        { command: '!steam', response: 'My Steam Profile Direct Link', globalCooldown: 5, userCooldown: 15, access: 'Everyone' },
+        { command: '!love', response: 'Shows Love to person in chat', globalCooldown: 5, userCooldown: 15, access: 'Everyone' },
+        { command: '!slap', response: 'Slaps Person in Chat', globalCooldown: 5, userCooldown: 15, access: 'Everyone' },
+        { command: '!hug', response: 'Hugs Person in Chat', globalCooldown: 5, userCooldown: 15, access: 'Everyone' },
+        { command: '!lurk', response: 'to Lurk in Chat', globalCooldown: 5, userCooldown: 15, access: 'Everyone' },
+        { command: '!sout', response: 'ShoutOut Streamer', globalCooldown: 0, userCooldown: 0, access: 'Moderator' },
+        { command: '!so', response: 'ShoutOut Streamer', globalCooldown: 0, userCooldown: 0, access: 'Moderator' },
+        { command: '!papa', response: 'Paparossi YouTube GRAIN ROT Channel', globalCooldown: 0, userCooldown: 0, access: 'Moderator' }
+      ]
     };
 
     let toastTimer = null;
+    let twitchPlayerInstance = null;
+    let activeWatchedChannel = null;
+
+    function normalizeChannelName(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/^@+/, '')
+        .replace(/^https?:\/\/(www\.)?twitch\.tv\//i, '')
+        .split(/[/?#]/)[0]
+        .trim();
+    }
+
+    // Resilient logo loader that keeps the 240x240 frame visible
+    (function initLogo() {
+      const img = document.getElementById('siteLogo');
+      const placeholder = document.getElementById('logoPlaceholder');
+      const candidates = ['./logo.png', 'logo.png', './Logo.png', './LOGO.PNG'];
+      let idx = 0;
+
+      img.addEventListener('load', () => {
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        placeholder.classList.remove('flex');
+      });
+
+      img.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+          placeholder.classList.add('flex');
+        }
+      });
+    })();
 
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -235,6 +342,81 @@
       return 'bg-slate-800/90 text-slate-300 border-slate-700/80';
     }
 
+    function renderTwitchCard() {
+      const nameEl = document.getElementById('twitchChannelName');
+      const badgeEl = document.getElementById('twitchStatusBadge');
+      const dotEl = document.getElementById('twitchStatusDot');
+      const textEl = document.getElementById('twitchStatusText');
+      const titleEl = document.getElementById('twitchStreamTitle');
+      const btnEl = document.getElementById('twitchChannelBtn');
+
+      const channel = state.twitchChannel || 'krankhotrs';
+      nameEl.textContent = `@${channel}`;
+      btnEl.href = state.twitchUrl || `https://www.twitch.tv/${channel}`;
+
+      if (state.twitchLive) {
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/40';
+        dotEl.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
+        textEl.textContent = 'LIVE NOW';
+        titleEl.textContent = state.twitchTitle || 'Streaming live right now — jump into chat!';
+        titleEl.className = 'text-xs text-slate-200 mb-4 line-clamp-2';
+      } else {
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700/80';
+        dotEl.className = 'w-2 h-2 rounded-full bg-slate-500';
+        textEl.textContent = 'OFFLINE';
+        titleEl.textContent = state.twitchTitle || 'Watch live streams, gameplay, and chat on Twitch.';
+        titleEl.className = 'text-xs text-slate-400 mb-4 line-clamp-2';
+      }
+    }
+
+    function initTwitchStatusWatcher() {
+      if (!window.Twitch || !window.Twitch.Player) return;
+
+      const channel = state.twitchChannel || 'krankhotrs';
+      if (twitchPlayerInstance && activeWatchedChannel === channel) return;
+
+      const parentHost =
+        window.location.hostname && window.location.hostname !== ''
+          ? window.location.hostname
+          : 'krankrival.github.io';
+
+      let watcherDiv = document.getElementById('twitchStatusWatcher');
+      if (!watcherDiv) {
+        watcherDiv = document.createElement('div');
+        watcherDiv.id = 'twitchStatusWatcher';
+        watcherDiv.style.cssText =
+          'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;left:-9999px;top:-9999px;';
+        document.body.appendChild(watcherDiv);
+      }
+
+      if (twitchPlayerInstance && typeof twitchPlayerInstance.setChannel === 'function') {
+        activeWatchedChannel = channel;
+        twitchPlayerInstance.setChannel(channel);
+        return;
+      }
+
+      watcherDiv.innerHTML = '';
+      activeWatchedChannel = channel;
+      twitchPlayerInstance = new window.Twitch.Player(watcherDiv, {
+        channel,
+        parent: [parentHost],
+        width: 1,
+        height: 1,
+        autoplay: false,
+        muted: true
+      });
+
+      twitchPlayerInstance.addEventListener(window.Twitch.Player.ONLINE, () => {
+        state.twitchLive = true;
+        renderTwitchCard();
+      });
+
+      twitchPlayerInstance.addEventListener(window.Twitch.Player.OFFLINE, () => {
+        state.twitchLive = false;
+        renderTwitchCard();
+      });
+    }
+
     function syncAccessDropdownOptions() {
       const select = document.getElementById('accessFilter');
       const presetLevels = ['Everyone', 'Subscriber', 'VIP', 'Moderator', 'Broadcaster'];
@@ -243,10 +425,8 @@
         .filter(Boolean);
 
       const uniqueLevels = Array.from(new Set([...presetLevels, ...dynamicLevels]));
-
       select.innerHTML = '';
 
-      // Put Everyone first as the default
       const everyoneOpt = document.createElement('option');
       everyoneOpt.value = 'Everyone';
       everyoneOpt.textContent = 'Everyone';
@@ -269,45 +449,71 @@
       select.value = state.accessFilter;
     }
 
+    function applyConfigData(data) {
+      if (data.title) {
+        state.title = data.title;
+        document.title = data.title;
+        document.getElementById('pageTitle').textContent = data.title;
+      }
+
+      if (typeof data.rowsPerPage === 'number' && data.rowsPerPage > 0) {
+        state.rowsPerPage = data.rowsPerPage;
+        const rppSelect = document.getElementById('rowsPerPageSelect');
+        if ([10, 25, 50, 100].includes(data.rowsPerPage)) {
+          rppSelect.value = String(data.rowsPerPage);
+        }
+      }
+
+      if (data.defaultAccess && typeof data.defaultAccess === 'string') {
+        state.accessFilter = data.defaultAccess;
+      }
+
+      const configuredChannel = normalizeChannelName(data.twitchChannel);
+      if (configuredChannel) {
+        state.twitchChannel = configuredChannel;
+        state.twitchUrl = `https://www.twitch.tv/${configuredChannel}`;
+      }
+      if (data.twitchUrl && typeof data.twitchUrl === 'string' && data.twitchUrl.trim()) {
+        state.twitchUrl = data.twitchUrl.trim();
+      }
+      if (typeof data.twitchLive === 'boolean') state.twitchLive = data.twitchLive;
+      if (data.twitchTitle) state.twitchTitle = String(data.twitchTitle).trim();
+
+      const rawCommands = Array.isArray(data.commands) ? data.commands : [];
+      state.commands = rawCommands
+        .filter(cmd => cmd && cmd.command && cmd.enabled !== false)
+        .map(cmd => ({
+          command: String(cmd.command).trim(),
+          response: String(cmd.response ?? ''),
+          globalCooldown: Number(cmd.globalCooldown ?? 0),
+          userCooldown: Number(cmd.userCooldown ?? 0),
+          access: String(cmd.access || cmd.accessLevel || 'Everyone').trim()
+        }));
+    }
+
     async function loadConfig() {
+      const isSandboxPreview =
+        window.location.protocol === 'about:' ||
+        window.location.protocol === 'blob:' ||
+        window.location.protocol === 'data:' ||
+        !window.location.hostname;
+
       try {
         const res = await fetch(`./settings.json?v=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-
-        if (data.title) {
-          state.title = data.title;
-          document.title = data.title;
-          document.getElementById('pageTitle').textContent = data.title;
-        }
-
-        if (typeof data.rowsPerPage === 'number' && data.rowsPerPage > 0) {
-          state.rowsPerPage = data.rowsPerPage;
-          const rppSelect = document.getElementById('rowsPerPageSelect');
-          if ([10, 25, 50, 100].includes(data.rowsPerPage)) {
-            rppSelect.value = String(data.rowsPerPage);
-          }
-        }
-
-        if (data.defaultAccess && typeof data.defaultAccess === 'string') {
-          state.accessFilter = data.defaultAccess;
-        }
-
-        const rawCommands = Array.isArray(data.commands) ? data.commands : [];
-        state.commands = rawCommands
-          .filter(cmd => cmd && cmd.command && cmd.enabled !== false)
-          .map(cmd => ({
-            command: String(cmd.command).trim(),
-            response: String(cmd.response ?? ''),
-            globalCooldown: Number(cmd.globalCooldown ?? 0),
-            userCooldown: Number(cmd.userCooldown ?? 0),
-            access: String(cmd.access || cmd.accessLevel || 'Everyone').trim()
-          }));
+        applyConfigData(data);
       } catch (err) {
-        console.warn('Could not load settings.json:', err);
-        state.commands = [];
+        if (isSandboxPreview) {
+          applyConfigData(PREVIEW_FALLBACK_CONFIG);
+        } else {
+          console.warn('Could not load settings.json:', err);
+          state.commands = [];
+        }
       }
 
+      renderTwitchCard();
+      initTwitchStatusWatcher();
       syncAccessDropdownOptions();
       render();
     }
@@ -385,7 +591,6 @@
       } else {
         container.innerHTML = pageItems.map(item => `
           <div class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 py-4 hover:bg-slate-900/60 transition items-start md:items-center">
-            <!-- Command -->
             <div class="md:col-span-3 flex items-center justify-between md:justify-start gap-2">
               <button
                 type="button"
@@ -400,12 +605,10 @@
               </span>
             </div>
 
-            <!-- Response -->
             <div class="md:col-span-5 text-sm text-slate-300 break-words leading-relaxed">
               ${escapeHtml(item.response)}
             </div>
 
-            <!-- Cooldowns -->
             <div class="md:col-span-2 flex items-center gap-1.5 text-[11px] font-mono-code">
               <span title="Global cooldown" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
                 G: <strong class="text-white">${item.globalCooldown}s</strong>
@@ -415,7 +618,6 @@
               </span>
             </div>
 
-            <!-- Access (Desktop) -->
             <div class="hidden md:flex md:col-span-2 justify-end">
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${getAccessBadgeStyle(item.access)}">
                 ${escapeHtml(item.access)}
@@ -425,7 +627,6 @@
         `).join('');
       }
 
-      // Pagination info
       const rangeStart = totalItems === 0 ? 0 : startIdx + 1;
       const rangeEnd = Math.min(startIdx + state.rowsPerPage, totalItems);
       document.getElementById('pageRangeText').textContent = `${rangeStart} - ${rangeEnd} of ${totalItems}`;
@@ -437,14 +638,21 @@
     }
 
     function copyCommand(cmd) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cmd).then(() => showToast(`Copied ${cmd}`));
-      } else {
-        showToast(cmd);
+      const textarea = document.createElement('textarea');
+      textarea.value = cmd;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        console.warn('Copy fallback:', e);
       }
+      document.body.removeChild(textarea);
+      showToast(`Copied ${cmd}`);
     }
 
-    // Event Listeners
     document.getElementById('searchInput').addEventListener('input', e => {
       state.search = e.target.value;
       state.page = 1;
@@ -508,7 +716,7 @@
       render();
     });
 
-    // Initialize
+    renderTwitchCard();
     loadConfig();
   </script>
 </body>
