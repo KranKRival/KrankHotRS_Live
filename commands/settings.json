@@ -1,69 +1,73 @@
 {
-  "title": "Chat commands",
-  "rowsPerPage": 25,
-  "commands": [
-    {
-      "command": "!youtube",
-      "response": "My Direct YouTube Link",
-      "globalCooldown": 5,
-      "userCooldown": 15,
-      "access": "Everyone"
-    },
-    {
-      "command": "!steam",
-      "response": "My Steam Profile Direct Link",
-      "globalCooldown": 5,
-      "userCooldown": 15,
-      "access": "Everyone"
-    },
-    {
-      "command": "!love",
-      "response": "Shows Love to person in chat",
-      "globalCooldown": 5,
-      "userCooldown": 15,
-      "access": "Everyone"
-    },
-    {
-      "command": "!slap",
-      "response": "Slaps Person in Chat",
-      "globalCooldown": 5,
-      "userCooldown": 15,
-      "access": "Everyone"
-    },
-    {
-      "command": "!hug",
-      "response": "Hugs Person in Chat",
-      "globalCooldown": 5,
-      "userCooldown": 15,
-      "access": "Everyone"
-    },
-    {
-      "command": "!lurk",
-      "response": "to Lurk in Chat",
-      "globalCooldown": 5,
-      "userCooldown": 15,
-      "access": "Everyone"
-    },
-    {
-      "command": "!sout",
-      "response": "ShoutOut Streamer",
-      "globalCooldown": 0,
-      "userCooldown": 0,
-      "access": "Moderator"
-    },
-    {
-      "command": "!so",
-      "response": "ShoutOut Streamer",
-      "globalCooldown": 0,
-      "userCooldown": 0,
-      "access": "Moderator"
-    },
-    {
-      "command": "!papa",
-      "response": "Paparossi YouTube GRAIN ROT Channel",
-      "globalCooldown": 0,
-      "userCooldown": 0,
-      "access": "Moderator"
-    }
-  ]
+"title": "Chat commands",
+"rowsPerPage": 25,
+"twitchChannel": "krankhotrs",
+"twitchUrl": "https://www.twitch.tv/krankhotrs",
+"twitchLive": false,
+"twitchTitle": "Watch live streams, gameplay, and chat on Twitch.",
+"commands": [
+{
+"command": "!youtube",
+"response": "My Direct YouTube Link",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
+"command": "!steam",
+"response": "My Steam Profile Direct Link",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
+"command": "!love",
+"response": "Shows Love to person in chat",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
+"command": "!slap",
+"response": "Slaps Person in Chat",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
+"command": "!hug",
+"response": "Hugs Person in Chat",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
+"command": "!lurk",
+"response": "to Lurk in Chat",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
+"command": "!sout",
+"response": "ShoutOut Streamer",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!so",
+"response": "ShoutOut Streamer",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+},
+{
+"command": "!papa",
+"response": "Paparossi YouTube GRAIN ROT Channel",
+"globalCooldown": 0,
+"userCooldown": 0,
+"access": "Moderator"
+}
+]
 }
