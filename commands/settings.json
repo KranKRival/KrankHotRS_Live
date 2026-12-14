@@ -56,6 +56,13 @@
 "access": "Everyone"
 },
 {
+"command": "!snowball",
+"response": "Throw Snowball at someone in Chat",
+"globalCooldown": 5,
+"userCooldown": 15,
+"access": "Everyone"
+},
+{
 "command": "!sout",
 "response": "ShoutOut Streamer",
 "globalCooldown": 0,
