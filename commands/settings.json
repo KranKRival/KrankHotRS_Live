@@ -4,42 +4,43 @@
   "commands": [
     {
       "command": "!youtube",
-      "response": "Make Sure to Check me on Youtube - https://youtube.com/@krankhotrs",
+      "response": "My Direct YouTube Link",
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
     },
     {
       "command": "!steam",
-      "response": "Here Is My Steam Profile and Friend Code - https://steamcommunity.com/",
+      "response": "My Steam Profile Direct Link",
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
     },
     {
       "command": "!love",
-      "response": "${sender} and ${1:} are ${random.1-100}% compatible!",
+      "response": "Shows Love to person in chat",
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
     },
     {
       "command": "!slap",
-      "response": "${sender} just slapped ${touser}. This user has been slapped ${count} times!",
+      "response": "Slaps Person in Chat",
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
     },
     {
       "command": "!hug",
-      "response": "${sender} just hugged ${touser}. This user has been hugged ${count} times!",
+      "response": "Hugs Person in Chat",
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
-    },
+    }
+    ,
     {
-      "command": "!commands",
-      "response": "Here are some commands for you: !youtube, !steam, !love, !slap, !hug",
+      "command": "!lurk",
+      "response": "to Lurk in Chat",
       "globalCooldown": 5,
       "userCooldown": 15,
       "access": "Everyone"
