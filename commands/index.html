@@ -104,7 +104,7 @@
           onchange="handleAccessFilter(this.value)"
           class="h-10 bg-slate-900 border border-slate-800 rounded-xl px-3.5 text-sm font-medium text-slate-200 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 cursor-pointer"
         >
-          <option value="all">All Access Levels</option>
+          <option value="Everyone" selected>Everyone</option>
         </select>
       </div>
     </div>
@@ -231,7 +231,7 @@
       commands: []
     };
     let searchQuery = '';
-    let accessFilter = 'all';
+    let accessFilter = 'Everyone';
     let sortField = null;
     let sortDirection = 'asc';
     let expandedCardId = null;
